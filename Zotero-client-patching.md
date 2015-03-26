@@ -1,4 +1,4 @@
-This script patches a zotero client add-on for firefox.
+This script patches a zotero client add-on for firefox. Set MY_SYNC_URL and MY_API_URL to correspond to your local installation.
 
     #!/bin/bash
 
@@ -24,14 +24,14 @@ This script patches a zotero client add-on for firefox.
 
     echo "Patching files"
           pushd chrome/content/zotero/xpcom > /dev/null
-          awk '/SYNC_URL/{gsub(/sync.zotero.org/, "${MY_SYNC_URL}")};{print}' zotero.js > zotero1.js
-          awk '/API_URL/{gsub(/api.zotero.org/, "${MY_API_URL}")};{print}' zotero1.js > zotero.js
+          awk '/SYNC_URL/{gsub(/sync.zotero.org/, "'"${MY_SYNC_URL}"'")};{print}' zotero.js > zotero1.js
+          awk '/API_URL/{gsub(/api.zotero.org/, "'"${MY_API_URL}"'")};{print}' zotero1.js > zotero.js
           rm zotero1.js
           popd > /dev/null
           # since 4.0.26, configuration is in a different file
           pushd resource > /dev/null
-          awk '/SYNC_URL/{gsub(/sync.zotero.org/, "${MY_SYNC_URL}")};{print}' config.js > config1.js
-          awk '/API_URL/{gsub(/api.zotero.org/, "${MY_API_URL}")};{print}' config1.js > config.js
+          awk '/SYNC_URL/{gsub(/sync.zotero.org/, "'"${MY_SYNC_URL}"'")};{print}' config.js > config1.js
+          awk '/API_URL/{gsub(/api.zotero.org/, "'"${MY_API_URL}"'")};{print}' config1.js > config.js
           rm config1.js
           popd > /dev/null
 
